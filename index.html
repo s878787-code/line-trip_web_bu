@@ -260,6 +260,16 @@
   .offer-alt-link{flex:none;color:var(--accent);font-weight:700;font-size:13.5px;white-space:nowrap}
   .offer-alt-link:hover{text-decoration:underline}
   @media(max-width:440px){.offer-alt{flex-direction:column;align-items:flex-start;gap:9px}}
+  /* 方案價目表:三種繳費金額 */
+  .fare{max-width:470px;margin:28px auto 0;background:var(--surface);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+  .fare table{width:100%;border-collapse:collapse}
+  .fare caption{padding:13px 20px;text-align:left;font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);border-bottom:1px solid var(--line2)}
+  .fare caption small{float:right;font-weight:400;font-size:12.5px;letter-spacing:0;color:var(--muted);line-height:1.8}
+  .fare tr+tr{border-top:1px solid var(--line)}
+  .fare th{text-align:left;padding:15px 10px 15px 20px;font-weight:700;font-size:16px;line-height:1.45;color:var(--text)}
+  .fare th small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+  .fare td{text-align:right;padding:15px 20px 15px 10px;white-space:nowrap;font-family:var(--cond);font-weight:800;font-size:26px;line-height:1;letter-spacing:-.01em;color:var(--text);font-variant-numeric:tabular-nums}
+  .fare td small{font-family:var(--font);font-weight:500;font-size:13px;letter-spacing:0;color:var(--muted);margin-left:3px}
 
   /* FAQ */
   .faq{max-width:740px;margin:44px auto 0}
@@ -519,6 +529,18 @@
       </div>
     </div>
 
+    <!-- 方案價目表:三種繳費金額一次列清楚 -->
+    <div class="fare" id="fare">
+      <table>
+        <caption>方案價目表<small>新台幣計價</small></caption>
+        <tbody>
+          <tr><th scope="row">30 天體驗<small>一次性費用・30 天</small></th><td>NT$599</td></tr>
+          <tr><th scope="row">月繳<small>每期 30 天</small></th><td>NT$1,299<small>／月</small></td></tr>
+          <tr><th scope="row">年繳<small>創始會員首年・365 天</small></th><td>NT$7,990<small>／年</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <p class="price-hint">NT$599 為 <b>30 天一次性體驗費（非月費）</b>；30 天內升級創始會員，599 元全額折抵。<br>創始會員售完後恢復 NT$9,990、正式上市價 NT$11,990。<b>越早加入越划算。</b></p>
   </div>
 </section>
@@ -590,6 +612,7 @@
     <div class="legal">
       <p class="usenote">本服務僅供合法用途使用。使用者應自行確認其車輛、駕照、營業資格及接單行為符合所在地法令。本服務不提供叫車媒合、不承攬運輸、不派遣車輛、不代收車資、不保證接單成功。使用者不得將本服務用於未經核准之載客收費、非法營業或其他違法用途。若使用者違反法令，相關責任由使用者自行承擔，本公司得停止其使用權限。</p>
       © 2026 TripRadar 車趟雷達・獨立開發之輔助工具，與 LINE 官方無隸屬、合作或背書關係。LINE 為 LY Corporation 之商標。<br>
+      營運公司：伍拾四企業行（統一編號 93241659）・客服電話 0919-950-909<br>
       <a href="privacy.html">隱私權政策</a>・<a href="terms.html">服務條款</a>・<a href="refund.html">試用／退款政策</a>・<a href="#faq">常見問題</a>
       <p style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.13);font-size:12.5px;text-align:center;opacity:.85;letter-spacing:.02em">TripRadar 不鼓勵使用 App 做為任何非法用途！</p>
     </div>

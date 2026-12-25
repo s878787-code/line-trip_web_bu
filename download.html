@@ -61,6 +61,12 @@
   .btn-line{background:var(--green);color:#04240f;border-color:transparent;box-shadow:0 10px 30px -10px rgba(6,199,85,.5)}
   .btn-line:hover{background:#05B34C;transform:translateY(-2px)}
   .dl-meta{margin-top:16px;font-size:14px;color:var(--muted)}
+  .inapp{margin:0 auto 20px;max-width:440px;padding:16px 18px;border-radius:var(--r-sm);border:2px solid #FFB23E;background:rgba(255,178,62,.1);text-align:left;font-size:15.5px;line-height:1.7}
+  .inapp b{color:#FFB23E}
+  .inapp ol{margin:8px 0 0;padding-left:22px}
+  .inapp .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .inapp .btn{font-size:16px;padding:12px 18px}
+  .inapp .btn-line{background:transparent;color:inherit;border-color:currentColor}
   .dl-meta b{color:var(--text)}
   .dl-alt{margin-top:14px;font-size:14.5px}
   .dl-alt a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -111,6 +117,7 @@
 <main>
   <div class="wrap">
     <div class="dl-wrap">
+      <div class="inapp" id="inapp" hidden></div>
       <a id="dlBtn" class="btn btn-soon" aria-live="polite">下載連結準備中</a>
       <p class="dl-meta" id="dlMeta">Android 8.0 以上・APK 直接安裝</p>
       <p class="dl-meta" style="margin-top:6px"><b>⚠ iPhone（iOS）無法使用</b> —— 蘋果系統限制，非 App 問題。</p>
@@ -152,6 +159,39 @@
   </div>
 </main>
 
+<script>
+/* 1225:客人在 Messenger / LINE 裡點連結 → 內建瀏覽器不讓下載 APK(按了沒反應)。
+   偵測到就在下載鈕上方說清楚,並給「用瀏覽器打開」:LINE 用官方參數 openExternalBrowser=1,
+   Android 其他 App 用 intent 叫 Chrome;都不行就複製網址。iPhone 直接說明裝不了(只有 Android 版)。 */
+(function inApp(){
+  var ua = navigator.userAgent || "";
+  var box = document.getElementById("inapp");
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
+  var isAndroid = /Android/i.test(ua);
+  var app = /\bLine\//i.test(ua) ? "LINE" : /FBAN|FBAV|FB_IAB|Messenger/i.test(ua) ? "Messenger / Facebook"
+          : /Instagram/i.test(ua) ? "Instagram" : /MicroMessenger/i.test(ua) ? "微信" : "";
+  if (isIOS) {
+    box.innerHTML = "<b>這支是 iPhone,沒辦法安裝車趟雷達。</b><br>車趟雷達目前只有 Android 版(蘋果系統不允許這種接單輔助功能)。請改用 Android 手機打開這一頁。";
+    box.hidden = false; return;
+  }
+  if (!app) return;
+  var here = location.href.replace(/[?&]openExternalBrowser=1/, "");
+  box.innerHTML = "<b>你現在是在 " + app + " 裡面打開,這裡不能下載 App。</b>"
+    + "<ol><li>按下面「用瀏覽器打開」</li><li>在跳出來的瀏覽器(Chrome)再按一次「下載 App」</li></ol>"
+    + "<div class=\"row\"><a class=\"btn btn-dl\" id=\"openExt\">用瀏覽器打開</a><button class=\"btn btn-line\" id=\"copyUrl\" type=\"button\">複製網址</button></div>"
+    + "<p style=\"margin-top:10px;font-size:14px;opacity:.85\">打不開的話:按右上角「⋯」選「用瀏覽器開啟」,或複製網址貼到 Chrome。</p>";
+  box.hidden = false;
+  var open = document.getElementById("openExt");
+  if (app === "LINE") open.href = here + (here.indexOf("?") >= 0 ? "&" : "?") + "openExternalBrowser=1";
+  else if (isAndroid) open.href = "intent://" + here.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(here) + ";end";
+  else open.href = here;
+  document.getElementById("copyUrl").addEventListener("click", function(){
+    var b = this, done = function(){ b.textContent = "已複製,貼到 Chrome 打開"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(here).then(done, function(){ prompt("長按複製這個網址:", here); });
+    else prompt("長按複製這個網址:", here);
+  });
+})();
+</script>
 <script>
 /* ═══════════════════════════════════════════════════════
    ★★★ APK 下載設定(APK 準備好再填)★★★
